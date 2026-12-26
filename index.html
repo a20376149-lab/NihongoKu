@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#58cc02">
+  <title>NihongoKu - Belajar Bahasa Jepang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>🇯🇵 NihongoKu</h1>
+    <div class="stats">
+      <span>🔥 0</span>
+      <span>💎 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h2>こんにちは!</h2>
+      <p>Selamat datang di NihongoKu!</p>
+      <p>Belajar bahasa Jepang mulai dari nol.</p>
+    </section>
+
+    <section class="progress">
+      <h3>🌱 Perjalanan Belajarmu</h3>
+      <p>Level 1 - Pemula</p>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <p>0% selesai</p>
+    </section>
+
+    <section class="lessons">
+      <h3>📚 Pilih Pelajaran</h3>
+
+      <button onclick="startLesson('hiragana')">
+        あ Hiragana
+      </button>
+
+      <button onclick="startLesson('katakana')">
+        ア Katakana
+      </button>
+
+      <button onclick="startLesson('kanji')">
+        漢 Kanji
+      </button>
+
+      <button onclick="startLesson('conversation')">
+        🗣️ Percakapan
+      </button>
+    </section>
+
+    <section id="lesson-area"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 NihongoKu | Belajar dengan menyenangkan ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
