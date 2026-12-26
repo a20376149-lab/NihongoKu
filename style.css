@@ -1,0 +1,120 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff5f5;
+  color: #333;
+}
+
+.header {
+  background: #E53935;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.stats {
+  font-weight: bold;
+  display: flex;
+  gap: 12px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  background: #FFEBEE;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-left: 5px solid #E53935;
+}
+
+.welcome h2 {
+  color: #B71C1C;
+  font-size: 28px;
+}
+
+.progress {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 8px #ddd;
+}
+
+.progress h3 {
+  color: #B71C1C;
+}
+
+.progress-bar {
+  height: 13px;
+  background: #f5dada;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #E53935;
+}
+
+.lessons {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.lessons h3 {
+  color: #B71C1C;
+}
+
+.lessons button {
+  width: 100%;
+  padding: 17px;
+  margin: 7px 0;
+  border: 2px solid #ffcaca;
+  border-bottom: 4px solid #e7a2a2;
+  border-radius: 14px;
+  background: white;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lessons button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.lessons button:hover {
+  background: #FFEBEE;
+  border-color: #E53935;
+}
+
+#lesson-area {
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 13px;
+}
