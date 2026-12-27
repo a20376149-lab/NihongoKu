@@ -3,8 +3,7 @@ import { auth, db } from "./firebase-config.js";
 
 import {
   GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -95,7 +94,7 @@ const logoutButton = document.getElementById("logout-button");
 loginButton.onclick = async () => {
   try {
     const provider = new GoogleAuthProvider();
-    await signInWithRedirect(auth, provider);
+    await signInWithPopup(auth, provider);
   } catch (error) {
     statusText.textContent = "Login gagal: " + error.message;
   }
@@ -111,11 +110,6 @@ logoutButton.onclick = async () => {
     statusText.textContent = "Gagal keluar: " + error.message;
   }
 };
-
-// PERIKSA HASIL LOGIN
-getRedirectResult(auth).catch(error => {
-  statusText.textContent = "Login gagal: " + error.message;
-});
 
 // STATUS AKUN DAN AMBIL POIN
 onAuthStateChanged(auth, async user => {
