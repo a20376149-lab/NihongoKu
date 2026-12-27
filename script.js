@@ -212,32 +212,44 @@ window.startLesson = startLesson;
 function startWriting() {
   const area = document.getElementById("lesson-area");
 
+  if (!area) {
+    alert("Area latihan tidak ditemukan.");
+    return;
+  }
+
   area.innerHTML = `
     <div class="progress">
       <h2>✍️ Latihan Menulis Hiragana</h2>
-      <p>Salin huruf berikut menggunakan jari:</p>
+      <p>Gunakan jari untuk menulis huruf あ.</p>
 
-      <h1 style="font-size:70px;text-align:center;">あ</h1>
+      <div style="position:relative;">
+        <canvas id="writing-canvas"
+          width="600"
+          height="400"
+          style="display:block;width:100%;height:auto;
+          border:2px solid #E53935;
+          border-radius:12px;
+          background:white;
+          touch-action:none;">
+        </canvas>
+      </div>
 
-      <canvas id="writing-canvas"
-        width="600"
-        height="400"
-        style="width:100%;border:2px solid #E53935;border-radius:12px;background:white;touch-action:none;">
-      </canvas>
+      <button id="clear-writing">🧹 Hapus</button>
+      <button id="show-example">👁️ Lihat Contoh</button>
 
-      <button onclick="clearWriting()">🧹 Hapus</button>
-      <button onclick="showWritingExample()">👁️ Lihat Contoh</button>
+      <p id="writing-status">Silakan mulai menulis!</p>
     </div>
   `;
 
   const canvas = document.getElementById("writing-canvas");
   const ctx = canvas.getContext("2d");
 
-  ctx.lineWidth = 8;
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "#B71C1C";
-
   let drawing = false;
+
+  ctx.lineWidth = 9;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#B71C1C";
 
   function getPosition(e) {
     const rect = canvas.getBoundingClientRect();
@@ -248,8 +260,10 @@ function startWriting() {
     };
   }
 
-  canvas.addEventListener("pointerdown", e => {
+  canvas.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
     drawing = true;
+
     canvas.setPointerCapture(e.pointerId);
 
     const pos = getPosition(e);
@@ -257,38 +271,37 @@ function startWriting() {
     ctx.moveTo(pos.x, pos.y);
   });
 
-  canvas.addEventListener("pointermove", e => {
+  canvas.addEventListener("pointermove", function(e) {
     if (!drawing) return;
+
+    e.preventDefault();
 
     const pos = getPosition(e);
     ctx.lineTo(pos.x, pos.y);
     ctx.stroke();
+
+    document.getElementById("writing-status").textContent =
+      "Bagus! Terus berlatih.";
   });
 
-  canvas.addEventListener("pointerup", () => {
+  canvas.addEventListener("pointerup", function() {
     drawing = false;
   });
 
-  canvas.addEventListener("pointercancel", () => {
+  canvas.addEventListener("pointercancel", function() {
     drawing = false;
   });
+
+  document.getElementById("clear-writing").onclick = function() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById("writing-status").textContent =
+      "Silakan mulai menulis lagi!";
+  };
+
+  document.getElementById("show-example").onclick = function() {
+    alert("Contoh huruf yang harus ditulis: あ");
+  };
 }
 
-// HAPUS TULISAN
-function clearWriting() {
-  const canvas = document.getElementById("writing-canvas");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-
-// LIHAT CONTOH
-function showWritingExample() {
-  alert("Contoh huruf Hiragana: あ");
-}
-
-// AGAR TOMBOL HTML BISA MEMANGGIL FUNGSI
+// HUBUNGKAN TOMBOL HTML
 window.startWriting = startWriting;
-window.clearWriting = clearWriting;
-window.showWritingExample = showWritingExample;
