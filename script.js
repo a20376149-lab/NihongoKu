@@ -238,6 +238,12 @@ function startWriting() {
       <button id="show-example">👁️ Lihat Contoh</button>
 
       <p id="writing-status">Silakan mulai menulis!</p>
+
+      <button id="finish-writing">
+        ✅ Selesai (+10 poin)
+      </button>
+
+      <p id="writing-result"></p>
     </div>
   `;
 
@@ -245,6 +251,8 @@ function startWriting() {
   const ctx = canvas.getContext("2d");
 
   let drawing = false;
+  let hasDrawn = false;
+  let rewarded = false;
 
   ctx.lineWidth = 9;
   ctx.lineCap = "round";
@@ -263,6 +271,7 @@ function startWriting() {
   canvas.addEventListener("pointerdown", function(e) {
     e.preventDefault();
     drawing = true;
+    hasDrawn = true;
 
     canvas.setPointerCapture(e.pointerId);
 
@@ -294,12 +303,36 @@ function startWriting() {
 
   document.getElementById("clear-writing").onclick = function() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasDrawn = false;
+
     document.getElementById("writing-status").textContent =
       "Silakan mulai menulis lagi!";
   };
 
   document.getElementById("show-example").onclick = function() {
     alert("Contoh huruf yang harus ditulis: あ");
+  };
+
+  document.getElementById("finish-writing").onclick = async function() {
+    const result = document.getElementById("writing-result");
+
+    if (rewarded) {
+      result.textContent = "Poin latihan ini sudah diberikan.";
+      return;
+    }
+
+    if (!hasDrawn) {
+      result.textContent = "Tuliskan huruf あ terlebih dahulu!";
+      return;
+    }
+
+    rewarded = true;
+    score += 10;
+
+    await saveProgress();
+
+    result.textContent =
+      "Hebat! Kamu mendapatkan 10 poin. Total poin: " + score;
   };
 }
 
