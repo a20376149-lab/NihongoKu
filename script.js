@@ -208,3 +208,87 @@ function startLesson(type) {
 
 // Agar tombol pelajaran di index.html tetap berfungsi
 window.startLesson = startLesson;
+// LATIHAN MENULIS HURUF JEPANG
+function startWriting() {
+  const area = document.getElementById("lesson-area");
+
+  area.innerHTML = `
+    <div class="progress">
+      <h2>✍️ Latihan Menulis Hiragana</h2>
+      <p>Salin huruf berikut menggunakan jari:</p>
+
+      <h1 style="font-size:70px;text-align:center;">あ</h1>
+
+      <canvas id="writing-canvas"
+        width="600"
+        height="400"
+        style="width:100%;border:2px solid #E53935;border-radius:12px;background:white;touch-action:none;">
+      </canvas>
+
+      <button onclick="clearWriting()">🧹 Hapus</button>
+      <button onclick="showWritingExample()">👁️ Lihat Contoh</button>
+    </div>
+  `;
+
+  const canvas = document.getElementById("writing-canvas");
+  const ctx = canvas.getContext("2d");
+
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#B71C1C";
+
+  let drawing = false;
+
+  function getPosition(e) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: (e.clientX - rect.left) * canvas.width / rect.width,
+      y: (e.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+
+    const pos = getPosition(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  });
+
+  canvas.addEventListener("pointermove", e => {
+    if (!drawing) return;
+
+    const pos = getPosition(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener("pointerup", () => {
+    drawing = false;
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    drawing = false;
+  });
+}
+
+// HAPUS TULISAN
+function clearWriting() {
+  const canvas = document.getElementById("writing-canvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// LIHAT CONTOH
+function showWritingExample() {
+  alert("Contoh huruf Hiragana: あ");
+}
+
+// AGAR TOMBOL HTML BISA MEMANGGIL FUNGSI
+window.startWriting = startWriting;
+window.clearWriting = clearWriting;
+window.showWritingExample = showWritingExample;
